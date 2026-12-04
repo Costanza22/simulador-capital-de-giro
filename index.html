@@ -14,7 +14,7 @@
   <main class="wrap">
     <header class="intro">
       <h1>Simulador de empréstimo</h1>
-      <p>Calcule as parcelas mensais e acompanhe juros, correção e saldo devedor.</p>
+      <p>Capital de giro com amortização constante.</p>
     </header>
     <div class="workspace">
       <section class="panel inputs" aria-labelledby="input-title">
@@ -49,15 +49,6 @@
           <p id="error" class="error" role="alert" hidden></p>
           <button type="submit">Calcular parcelas</button>
         </form>
-        <div class="scenario-actions">
-          <button class="secondary" id="share" type="button" disabled>Copiar link</button>
-          <button class="secondary" id="print" type="button" disabled>Salvar relatório em PDF</button>
-        </div>
-        <div id="share-result" hidden>
-          <label for="scenario-link">Link com os dados da simulação</label>
-          <input id="scenario-link" type="url" readonly>
-          <p id="share-message" class="hint" role="status"></p>
-        </div>
       </section>
       <section class="results" aria-labelledby="result-title">
         <div class="summary">
@@ -74,6 +65,15 @@
             <div><dt>Última parcela</dt><dd id="last-payment"></dd></div>
             <div><dt>Encargos totais</dt><dd id="charges"></dd></div>
           </dl>
+          <div class="scenario-actions">
+            <button class="secondary" id="share" type="button" disabled>Copiar link</button>
+            <button class="secondary" id="print" type="button" disabled>Salvar relatório em PDF</button>
+          </div>
+          <div id="share-result" hidden>
+            <label for="scenario-link">Link com os dados da simulação</label>
+            <input id="scenario-link" type="url" readonly>
+            <p id="share-message" class="hint" role="status"></p>
+          </div>
         </div>
         <section class="panel chart" aria-labelledby="chart-title">
           <div class="schedule-heading"><h2 id="chart-title">Evolução do saldo devedor</h2><p id="chart-detail"></p></div>
@@ -86,15 +86,6 @@
         </section>
       </section>
     </div>
-    <section class="panel comparison" aria-labelledby="comparison-title">
-      <div class="schedule-heading"><h2 id="comparison-title">Comparar modalidades</h2><p>Diferenças em relação ao menor total, com os mesmos dados da simulação.</p></div>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Comparação das cinco modalidades">
-        <table>
-          <thead><tr><th scope="col">Modalidade</th><th scope="col">Total a pagar</th><th scope="col">Primeira parcela</th><th scope="col">Última parcela</th><th scope="col">Diferença</th></tr></thead>
-          <tbody id="comparison-rows"></tbody>
-        </table>
-      </div>
-    </section>
     <section class="schedule" aria-labelledby="schedule-title">
           <div class="schedule-heading"><h2 id="schedule-title">Cronograma de parcelas</h2><p id="schedule-detail"></p></div>
           <div class="table-tools">
@@ -128,6 +119,15 @@
               <tbody id="rows"></tbody>
             </table>
           </div>
+    </section>
+    <section class="panel comparison" aria-labelledby="comparison-title">
+      <div class="schedule-heading"><h2 id="comparison-title">Comparar modalidades</h2></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Comparação das cinco modalidades">
+        <table>
+          <thead><tr><th scope="col">Modalidade</th><th scope="col">Total a pagar</th><th scope="col">Primeira parcela</th><th scope="col">Última parcela</th><th scope="col">Diferença para o menor total</th></tr></thead>
+          <tbody id="comparison-rows"></tbody>
+        </table>
+      </div>
     </section>
     <p class="note">Dias corridos. Juros em base anual de 365 dias e correção em base mensal de 30 dias. Valores exibidos em centavos.</p>
     <div id="status" class="sr-only" role="status"></div>

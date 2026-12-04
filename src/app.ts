@@ -126,23 +126,20 @@ function renderChart() {
   const top = 14, bottom = height - 16, left = 12, right = width - 12;
   for (let index = 0; index < 5; index++) {
     const y = top + (bottom - top) * index / 4;
-    context.strokeStyle = '#dce9e3';
+    context.strokeStyle = '#e1e6e3';
     context.beginPath();
     context.moveTo(left, y);
     context.lineTo(right, y);
     context.stroke();
   }
-  const fill = context.createLinearGradient(0, top, 0, bottom);
-  fill.addColorStop(0, '#85d7b7');
-  fill.addColorStop(1, '#effaf5');
-  context.fillStyle = fill;
+  context.fillStyle = '#e8f1ed';
   context.beginPath();
   context.moveTo(left, top);
   context.lineTo(right, bottom);
   context.lineTo(left, bottom);
   context.fill();
-  context.strokeStyle = '#08654e';
-  context.lineWidth = 2.5;
+  context.strokeStyle = '#235c48';
+  context.lineWidth = 2;
   context.beginPath();
   context.moveTo(left, top);
   context.lineTo(right, bottom);
@@ -151,7 +148,7 @@ function renderChart() {
   const y = bottom - (bottom - top) * (balance / initialBalance);
   context.beginPath();
   context.arc(x, y, 5, 0, 2 * Math.PI);
-  context.fillStyle = '#08654e';
+  context.fillStyle = '#235c48';
   context.fill();
 }
 
