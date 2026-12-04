@@ -1,7 +1,7 @@
 import { mkdir, cp, readFile, writeFile } from 'node:fs/promises';
 import { stripTypeScriptTypes } from 'node:module';
 await mkdir('dist', { recursive: true });
-for (const name of ['index.html', 'style.css']) await cp(name, 'dist/' + name);
+for (const name of ['index.html', 'style.css', 'favicon.svg']) await cp(name, 'dist/' + name);
 for (const name of ['app', 'loan']) {
   const source = await readFile('src/' + name + '.ts', 'utf8');
   const js = stripTypeScriptTypes(source, { mode: 'strip' }).replaceAll("'./loan.ts'", "'./loan.js'");

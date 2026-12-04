@@ -6,6 +6,7 @@ const files = new Map([
   ['/app.js', ['app.js', 'text/javascript']],
   ['/loan.js', ['loan.js', 'text/javascript']],
   ['/style.css', ['style.css', 'text/css']],
+  ['/favicon.svg', ['favicon.svg', 'image/svg+xml']],
 ]);
 const port = Number(process.env.PORT ?? 4173);
 createServer(async (req, res) => {
