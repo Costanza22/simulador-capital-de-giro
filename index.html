@@ -33,13 +33,31 @@
           <label for="mode">Modalidade</label>
           <select id="mode" aria-describedby="mode-detail"></select>
           <p class="hint" id="mode-detail"></p>
-          <div id="correction-field" hidden>
+          <div>
             <label for="correction">Correção monetária ao mês</label>
             <div class="field unit"><input id="correction" inputmode="decimal" value="0"><span aria-hidden="true">%</span></div>
+            <p class="hint">Aplicada às modalidades C, D e E, inclusive na comparação.</p>
           </div>
+          <details id="cost-fields">
+            <summary>Custos adicionais</summary>
+            <label for="upfront-cost">Custo pago na concessão</label>
+            <div class="field"><span aria-hidden="true">R$</span><input id="upfront-cost" inputmode="decimal"></div>
+            <label for="installment-cost">Custo fixo por parcela</label>
+            <div class="field"><span aria-hidden="true">R$</span><input id="installment-cost" inputmode="decimal"></div>
+            <p class="hint">Informe valores conhecidos de tarifas, tributos ou outros custos. Eles não são incorporados ao saldo devedor.</p>
+          </details>
           <p id="error" class="error" role="alert" hidden></p>
           <button type="submit">Calcular parcelas</button>
         </form>
+        <div class="scenario-actions">
+          <button class="secondary" id="share" type="button" disabled>Copiar link</button>
+          <button class="secondary" id="print" type="button" disabled>Salvar relatório em PDF</button>
+        </div>
+        <div id="share-result" hidden>
+          <label for="scenario-link">Link com os dados da simulação</label>
+          <input id="scenario-link" type="url" readonly>
+          <p id="share-message" class="hint" role="status"></p>
+        </div>
       </section>
       <section class="results" aria-labelledby="result-title">
         <div class="summary">
@@ -50,6 +68,7 @@
             <div><dt>Total de juros</dt><dd id="interest-total"></dd></div>
             <div><dt>Total de correção</dt><dd id="correction-total"></dd></div>
           </dl>
+          <p id="cost-total" class="summary-cost" hidden></p>
           <dl class="metrics installments">
             <div><dt>Primeira parcela</dt><dd id="first-payment"></dd></div>
             <div><dt>Última parcela</dt><dd id="last-payment"></dd></div>
@@ -67,6 +86,15 @@
         </section>
       </section>
     </div>
+    <section class="panel comparison" aria-labelledby="comparison-title">
+      <div class="schedule-heading"><h2 id="comparison-title">Comparar modalidades</h2><p>Diferenças em relação ao menor total, com os mesmos dados da simulação.</p></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Comparação das cinco modalidades">
+        <table>
+          <thead><tr><th scope="col">Modalidade</th><th scope="col">Total a pagar</th><th scope="col">Primeira parcela</th><th scope="col">Última parcela</th><th scope="col">Diferença</th></tr></thead>
+          <tbody id="comparison-rows"></tbody>
+        </table>
+      </div>
+    </section>
     <section class="schedule" aria-labelledby="schedule-title">
           <div class="schedule-heading"><h2 id="schedule-title">Cronograma de parcelas</h2><p id="schedule-detail"></p></div>
           <div class="table-tools">
@@ -81,11 +109,13 @@
             </dl>
             <div class="period-bar" aria-hidden="true">
               <span id="bar-principal"></span><span id="bar-interest"></span><span id="bar-correction"></span>
+              <span id="bar-cost"></span>
             </div>
             <dl class="period-legend">
               <div><dt>Amortização</dt><dd id="period-principal"></dd></div>
               <div><dt>Juros</dt><dd id="period-interest"></dd></div>
               <div><dt>Correção</dt><dd id="period-correction"></dd></div>
+              <div id="period-cost-line" hidden><dt>Custos adicionais</dt><dd id="period-cost"></dd></div>
             </dl>
             <p class="period-caption" id="period-discount" hidden>A correção negativa reduz o total a pagar.</p>
             <dl class="period-balance">
@@ -94,13 +124,14 @@
           </aside>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de parcelas com rolagem horizontal">
             <table>
-              <thead><tr><th scope="col">Nº</th><th scope="col">Vencimento</th><th scope="col">Dias</th><th scope="col">Parcela</th><th scope="col">Amortização</th><th scope="col">Juros</th><th scope="col">Correção</th><th scope="col">Saldo após pagamento</th></tr></thead>
+              <thead><tr><th scope="col">Nº</th><th scope="col">Vencimento</th><th scope="col">Dias</th><th scope="col">Parcela</th><th scope="col">Amortização</th><th scope="col">Juros</th><th scope="col">Correção</th><th scope="col">Custo adicional</th><th scope="col">Saldo após pagamento</th></tr></thead>
               <tbody id="rows"></tbody>
             </table>
           </div>
     </section>
     <p class="note">Dias corridos. Juros em base anual de 365 dias e correção em base mensal de 30 dias. Valores exibidos em centavos.</p>
     <div id="status" class="sr-only" role="status"></div>
+    <article class="print-report" id="print-report" aria-label="Relatório da simulação"></article>
   </main>
 </body>
 </html>

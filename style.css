@@ -79,6 +79,34 @@ tbody tr:nth-child(even){background:#f8fbf9}
 .table-tools select{margin-top:.25rem}
 .secondary{background:#e6f4ed;color:#075840;padding:.45rem .9rem;min-height:2.8rem;margin:0;font-size:.875rem}
 .secondary:hover{background:#d2edde}
+.secondary:disabled{opacity:.55;cursor:default}
+.scenario-actions{display:grid;gap:.5rem;margin-top:.7rem}
+#share-result{margin-top:.65rem}
+#scenario-link{border:1px solid var(--line);border-radius:.5rem;padding:.55rem;outline-offset:2px}
+#scenario-link:focus-visible{outline:2px solid var(--accent)}
+#cost-fields{border-top:1px solid var(--line);padding-top:.5rem}
+#cost-fields summary{cursor:pointer;font-weight:650;font-size:.875rem}
+#cost-fields label,#cost-fields .hint{margin-top:.5rem}
+.summary-cost{margin-top:.85rem;color:#c8e5da;font-size:.875rem}
+.period-bar span:nth-child(4),.period-legend div:nth-child(4) dt::before{background:#376b98}
+.comparison{margin-top:1.25rem;overflow:hidden}
+.comparison tbody th{position:static;background:transparent;color:inherit;text-align:left;white-space:normal;min-width:235px}
+.comparison tr.best-option{background:#e6f4ed}
+.print-report{display:none}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+  :root{background:white;color:#142a27}
+  body>.top,main>*:not(.print-report){display:none!important}
+  main.wrap{width:auto;max-width:none}
+  .print-report{display:block}
+  .print-report h1{font-size:22pt;margin-bottom:3mm}
+  .print-report dl{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin-block:5mm}
+  .print-report dt,.print-report dd{color:#142a27;font-size:9pt}
+  .print-report h2{margin-bottom:3mm}
+  .print-report thead{display:table-header-group}
+  .print-report tr,.print-report dl{break-inside:avoid}
+  .print-report th,.print-report td{position:static;padding:2mm;font-size:8pt;white-space:normal}
+}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:900px){.wrap{width:calc(100% - 2rem)}.workspace{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.intro{margin:2rem 0 1.4rem}.summary,.inputs{padding:1rem}.metrics{grid-template-columns:minmax(0,1fr);gap:.6rem}.metrics div{display:flex;justify-content:space-between;gap:.65rem}.schedule-heading{padding:1rem}}

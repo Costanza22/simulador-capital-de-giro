@@ -45,3 +45,22 @@ test('amortização fracionária permanece constante e zera o saldo', () => {
   assert.equal(totals.payment, 100);
   assert.equal(new Date(rows[0].due).toISOString().slice(0, 10), '2025-01-01');
 });
+
+test('custos na concessão e por parcela compõem o total sem alterar juros ou saldo', () => {
+  for (const mode of ['a', 'b', 'c', 'd', 'e'] as const) {
+    const base = simulate({ ...input, mode });
+    const withCosts = simulate({ ...input, mode, upfrontCost: 125, installmentCost: 10 });
+    assert.equal(withCosts.costs, 155);
+    assert.equal(withCosts.upfrontCost, 125);
+    assert.ok(Math.abs(withCosts.totals.payment - base.totals.payment - 155) < 1e-8);
+    for (const [index, row] of withCosts.rows.entries()) {
+      assert.equal(row.cost, 10);
+      assert.equal(row.payment - base.rows[index].payment, 10);
+      assert.equal(row.interest, base.rows[index].interest);
+      assert.equal(row.correction, base.rows[index].correction);
+      assert.equal(row.balance, base.rows[index].balance);
+    }
+  }
+  assert.throws(() => simulate({ ...input, upfrontCost: -1 }));
+  assert.throws(() => simulate({ ...input, installmentCost: Infinity }));
+});

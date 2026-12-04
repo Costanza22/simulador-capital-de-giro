@@ -15,6 +15,8 @@ export type Input = {
   month: number;
   year: number;
   mode: Mode;
+  upfrontCost?: number;
+  installmentCost?: number;
 };
 
 const dayMs = 86_400_000;
@@ -22,10 +24,12 @@ const factor = (rate: number, days: number, base: number) =>
   Math.expm1(Math.log1p(rate / 100) * (days / base));
 
 export function simulate(input: Input) {
-  const { principal, annualRate, monthlyRate, count, month, year, mode } = input;
+  const { principal, annualRate, monthlyRate, count, month, year, mode, upfrontCost = 0, installmentCost = 0 } = input;
   const indexed = mode === 'c' || mode === 'd' || mode === 'e';
   if (!Object.hasOwn(modes, mode) || !Number.isFinite(principal) || principal <= 0 ||
       !Number.isFinite(annualRate) || annualRate < 0 ||
+      !Number.isFinite(upfrontCost) || upfrontCost < 0 ||
+      !Number.isFinite(installmentCost) || installmentCost < 0 ||
       (indexed && (!Number.isFinite(monthlyRate) || monthlyRate <= -100)) ||
       !Number.isInteger(count) || count < 1 || count > 1200 ||
       !Number.isInteger(month) || month < 1 || month > 12 ||
@@ -52,17 +56,17 @@ export function simulate(input: Input) {
     if (mode === 'd' || mode === 'e') {
       correction = (amortization + interest) * factor(monthlyRate, elapsed, 30);
     }
-    const payment = amortization + interest + correction;
+    const payment = amortization + interest + correction + installmentCost;
     if (![interest, correction, payment].every(Number.isFinite)) {
       throw new Error('Reduza as taxas ou o prazo para calcular a simulação.');
     }
-    return { number: index + 1, due, days, elapsed, amortization, interest, correction, payment, balance };
+    return { number: index + 1, due, days, elapsed, amortization, interest, correction, payment, balance, cost: installmentCost };
   });
   const totals = rows.reduce((sum, row) => ({
     interest: sum.interest + row.interest,
     correction: sum.correction + row.correction,
     payment: sum.payment + row.payment,
-  }), { interest: 0, correction: 0, payment: 0 });
+  }), { interest: 0, correction: 0, payment: upfrontCost });
   if (!Object.values(totals).every(Number.isFinite)) throw new Error('O total excede o limite de cálculo.');
-  return { rows, totals, amortization };
+  return { rows, totals, amortization, grant, upfrontCost, costs: upfrontCost + installmentCost * count };
 }
