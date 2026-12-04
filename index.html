@@ -64,21 +64,40 @@
             <output id="chart-value" for="chart-period"></output>
           </div>
         </section>
-        <section class="panel schedule" aria-labelledby="schedule-title">
+      </section>
+    </div>
+    <section class="schedule" aria-labelledby="schedule-title">
           <div class="schedule-heading"><h2 id="schedule-title">Cronograma de parcelas</h2><p id="schedule-detail"></p></div>
           <div class="table-tools">
             <div><label for="schedule-year">Ano de vencimento</label><select id="schedule-year"></select></div>
             <button class="secondary" id="download" type="button">Baixar cronograma em CSV</button>
           </div>
+          <aside class="panel period-summary" aria-labelledby="period-title">
+            <h2 id="period-title">Resumo do período</h2>
+            <p class="period-caption" id="period-caption"></p>
+            <dl class="period-total">
+              <dt>Total a pagar no período</dt><dd id="period-total"></dd>
+            </dl>
+            <div class="period-bar" aria-hidden="true">
+              <span id="bar-principal"></span><span id="bar-interest"></span><span id="bar-correction"></span>
+            </div>
+            <dl class="period-legend">
+              <div><dt>Amortização</dt><dd id="period-principal"></dd></div>
+              <div><dt>Juros</dt><dd id="period-interest"></dd></div>
+              <div><dt>Correção</dt><dd id="period-correction"></dd></div>
+            </dl>
+            <p class="period-caption" id="period-discount" hidden>A correção negativa reduz o total a pagar.</p>
+            <dl class="period-balance">
+              <dt id="period-balance-label">Saldo após a última parcela</dt><dd id="period-balance"></dd>
+            </dl>
+          </aside>
           <div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de parcelas com rolagem horizontal">
             <table>
               <thead><tr><th scope="col">Nº</th><th scope="col">Vencimento</th><th scope="col">Dias</th><th scope="col">Parcela</th><th scope="col">Amortização</th><th scope="col">Juros</th><th scope="col">Correção</th><th scope="col">Saldo após pagamento</th></tr></thead>
               <tbody id="rows"></tbody>
             </table>
           </div>
-        </section>
-      </section>
-    </div>
+    </section>
     <p class="note">Dias corridos. Juros em base anual de 365 dias e correção em base mensal de 30 dias. Valores exibidos em centavos.</p>
     <div id="status" class="sr-only" role="status"></div>
   </main>

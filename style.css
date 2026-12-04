@@ -41,7 +41,23 @@ button:hover{background:#074e3e}
 .total strong{font-size:clamp(1.65rem,4vw,2.8rem);letter-spacing:-.055em;overflow-wrap:anywhere}
 .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;border-top:1px solid #ffffff38;padding-top:1rem}
 dd{font-weight:710;margin-top:.15rem;overflow-wrap:anywhere}
-.schedule{margin-top:1.25rem;overflow:hidden}
+.schedule{display:grid;grid-template-columns:minmax(290px,345px) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:1.25rem;margin-top:1.25rem}
+.schedule>.schedule-heading,.schedule>.table-tools,.schedule>.table-scroll{grid-column:2;background:#fff;border-inline:1px solid var(--line)}
+.schedule>.schedule-heading{border-top:1px solid var(--line);border-radius:1.15rem 1.15rem 0 0}
+.schedule>.table-scroll{border-bottom:1px solid var(--line);border-radius:0 0 1.15rem 1.15rem;align-self:start}
+.period-summary{grid-area:1 / 1 / 4 / 2;align-self:start;padding:1.35rem}
+.period-caption{color:var(--muted);font-size:.875rem;margin-top:.3rem}
+.period-summary dt{color:var(--muted)}
+.period-total{margin:1.1rem 0 .8rem}
+.period-total dd{font-size:1.6rem;letter-spacing:-.04em}
+.period-bar{display:flex;height:.65rem;overflow:hidden;border-radius:999px;background:#eaf3ee}
+.period-bar span,.period-legend dt::before{background:#08745b}
+.period-bar span:nth-child(2),.period-legend div:nth-child(2) dt::before{background:#ad6518}
+.period-bar span:nth-child(3),.period-legend div:nth-child(3) dt::before{background:#5a58a0}
+.period-legend{margin-top:.8rem}
+.period-legend div{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem}
+.period-legend dt::before{content:"";display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.4rem}
+.period-balance{border-top:1px solid var(--line);padding-top:.8rem;margin-top:.9rem}
 .schedule-heading{padding:1.2rem 1.35rem}
 .schedule-heading p{margin-top:.22rem}
 .table-scroll{overflow:auto;max-height:31rem}
@@ -67,3 +83,9 @@ tbody tr:nth-child(even){background:#f8fbf9}
 @media(max-width:900px){.wrap{width:calc(100% - 2rem)}.workspace{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:460px){.intro{margin:2rem 0 1.4rem}.summary,.inputs{padding:1rem}.metrics{grid-template-columns:minmax(0,1fr);gap:.6rem}.metrics div{display:flex;justify-content:space-between;gap:.65rem}.schedule-heading{padding:1rem}}
 @media(max-width:460px){.chart-controls{grid-template-columns:auto minmax(0,1fr)}.chart-controls output{grid-column:1/-1}.table-tools{padding-inline:1rem}.table-tools>*{width:100%}}
+@media(max-width:900px){
+  .schedule{display:block}
+  .schedule>.table-tools{border-bottom:1px solid var(--line);border-radius:0 0 1.15rem 1.15rem}
+  .period-summary,.schedule>.table-scroll{margin-top:.8rem}
+  .schedule>.table-scroll{border:1px solid var(--line);border-radius:1.15rem}
+}

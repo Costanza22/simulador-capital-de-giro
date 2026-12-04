@@ -59,9 +59,12 @@ function readDecimal(id: string) {
 
 function renderSchedule() {
   if (!active) return;
+  const selectedYear = yearFilter.value;
+  const visible = selectedYear
+    ? active.rows.filter(item => String(new Date(item.due).getUTCFullYear()) === selectedYear)
+    : active.rows;
   const rows = document.createDocumentFragment();
-  for (const item of active.rows) {
-    if (yearFilter.value && String(new Date(item.due).getUTCFullYear()) !== yearFilter.value) continue;
+  for (const item of visible) {
     const row = document.createElement('tr');
     for (const value of [
       item.number, date.format(item.due), item.days, money.format(item.payment),
@@ -75,6 +78,30 @@ function renderSchedule() {
     rows.append(row);
   }
   get('rows').replaceChildren(rows);
+  renderPeriodSummary(visible, selectedYear);
+}
+
+function renderPeriodSummary(rows: ReturnType<typeof simulate>['rows'], year: string) {
+  const totals = { principal: 0, interest: 0, correction: 0, payment: 0 };
+  for (const row of rows) {
+    totals.principal += row.amortization;
+    totals.interest += row.interest;
+    totals.correction += row.correction;
+    totals.payment += row.payment;
+  }
+  const count = rows.length === 1 ? '1 parcela' : rows.length + ' parcelas';
+  text('period-caption', (year || 'Todos os anos') + ' · ' + count);
+  text('period-total', money.format(totals.payment));
+  const components = ['principal', 'interest', 'correction'] as const;
+  const positiveTotal = totals.principal + totals.interest + Math.max(0, totals.correction);
+  for (const component of components) {
+    text('period-' + component, money.format(totals[component]));
+    const share = positiveTotal ? Math.max(0, totals[component]) / positiveTotal : 0;
+    get('bar-' + component).style.width = (share * 100) + '%';
+  }
+  get('period-discount').hidden = totals.correction >= 0;
+  text('period-balance-label', year ? 'Saldo após a última parcela de ' + year : 'Saldo após a última parcela');
+  text('period-balance', money.format(rows.at(-1)?.balance ?? 0));
 }
 
 function renderChart() {
