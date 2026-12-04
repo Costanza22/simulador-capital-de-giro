@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Simule um empréstimo de capital de giro com amortização constante.">
+  <title>Capital de giro | Simulador</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> Capital de giro</div></header>
+  <main class="wrap">
+    <header class="intro">
+      <h1>Simulador de empréstimo</h1>
+      <p>Calcule as parcelas mensais e acompanhe juros, correção e saldo devedor.</p>
+    </header>
+    <div class="workspace">
+      <section class="panel inputs" aria-labelledby="input-title">
+        <h2 id="input-title">Dados do empréstimo</h2>
+        <form id="loan-form">
+          <label for="principal">Valor do empréstimo</label>
+          <div class="field"><span aria-hidden="true">R$</span><input id="principal" inputmode="decimal" value="300.000,00" required></div>
+          <div class="pair">
+            <div><label for="interest">Juros ao ano</label><div class="field unit"><input id="interest" inputmode="decimal" value="18" required><span aria-hidden="true">%</span></div></div>
+            <div><label for="count">Nº de parcelas</label><div class="field"><input id="count" type="number" min="1" max="1200" value="12" required></div></div>
+          </div>
+          <fieldset>
+            <legend>Mês e ano de concessão</legend>
+            <div class="pair"><select id="month" aria-label="Mês da concessão"></select><div class="field"><input id="year" type="number" min="1900" max="9999" aria-label="Ano da concessão" required></div></div>
+          </fieldset>
+          <label for="mode">Modalidade</label>
+          <select id="mode" aria-describedby="mode-detail"></select>
+          <p class="hint" id="mode-detail"></p>
+          <div id="correction-field" hidden>
+            <label for="correction">Correção monetária ao mês</label>
+            <div class="field unit"><input id="correction" inputmode="decimal" value="0"><span aria-hidden="true">%</span></div>
+          </div>
+          <p id="error" class="error" role="alert" hidden></p>
+          <button type="submit">Calcular parcelas</button>
+        </form>
+      </section>
+      <section class="results" aria-labelledby="result-title">
+        <div class="summary">
+          <div class="summary-head"><h2 id="result-title">Resumo da simulação</h2><span id="result-count"></span></div>
+          <div class="total"><span>Total a pagar</span><strong id="total"></strong></div>
+          <dl class="metrics">
+            <div><dt>Amortização mensal</dt><dd id="amortization"></dd></div>
+            <div><dt>Total de juros</dt><dd id="interest-total"></dd></div>
+            <div><dt>Total de correção</dt><dd id="correction-total"></dd></div>
+          </dl>
+          <dl class="metrics installments">
+            <div><dt>Primeira parcela</dt><dd id="first-payment"></dd></div>
+            <div><dt>Última parcela</dt><dd id="last-payment"></dd></div>
+            <div><dt>Encargos totais</dt><dd id="charges"></dd></div>
+          </dl>
+        </div>
+        <section class="panel chart" aria-labelledby="chart-title">
+          <div class="schedule-heading"><h2 id="chart-title">Evolução do saldo devedor</h2><p id="chart-detail"></p></div>
+          <canvas id="balance-chart" aria-hidden="true"></canvas>
+          <div class="chart-controls">
+            <label for="chart-period">Parcela</label>
+            <input id="chart-period" type="range" min="0" value="0">
+            <output id="chart-value" for="chart-period"></output>
+          </div>
+        </section>
+        <section class="panel schedule" aria-labelledby="schedule-title">
+          <div class="schedule-heading"><h2 id="schedule-title">Cronograma de parcelas</h2><p id="schedule-detail"></p></div>
+          <div class="table-tools">
+            <div><label for="schedule-year">Ano de vencimento</label><select id="schedule-year"></select></div>
+            <button class="secondary" id="download" type="button">Baixar cronograma em CSV</button>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Tabela de parcelas com rolagem horizontal">
+            <table>
+              <thead><tr><th scope="col">Nº</th><th scope="col">Vencimento</th><th scope="col">Dias</th><th scope="col">Parcela</th><th scope="col">Amortização</th><th scope="col">Juros</th><th scope="col">Correção</th><th scope="col">Saldo após pagamento</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </div>
+    <p class="note">Dias corridos. Juros em base anual de 365 dias e correção em base mensal de 30 dias. Valores exibidos em centavos.</p>
+    <div id="status" class="sr-only" role="status"></div>
+  </main>
+</body>
+</html>
