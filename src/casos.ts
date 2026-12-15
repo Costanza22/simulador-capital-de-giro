@@ -48,7 +48,8 @@ export function project(debt:number, rate:number, term:number, grace:number, cut
 
 function setup() {
   const el = (id:string) => document.getElementById(id)!;
-  const company = el('company') as HTMLSelectElement;
+  const buttons = Array.from(el('companies').querySelectorAll('button'));
+  let selected = 0;
   const form = el('proposal') as HTMLFormElement;
   const fields = Array.from(form.querySelectorAll('input'));
   const money = (n:number) => n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -79,14 +80,18 @@ function setup() {
       table(['Mês','Juros','Pagamento','Dívida restante','Caixa final'],plan.rows.map(([m,...r])=>[String(m),...r.map(money)])) + '</details>';
   }
   function reset() {
-    const item = cases[company.selectedIndex];
+    const item = cases[selected];
+    buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i === selected)));
     const links = Object.entries(item.sources).map(([label,url])=>'<a target="_blank" rel="noopener" href="'+url+'">'+label+'</a>');
-    el('history').innerHTML = '<h2>'+item.name+'</h2><p>'+item.context+'</p><p><strong>'+item.question+'</strong></p>'+links.join(' · ');
+    el('history').innerHTML = '<div><small>Estudo 0'+(selected+1)+'</small><h2>'+item.name+'</h2><p>'+item.context+'</p><footer>'+links.join(' · ')+'</footer></div><aside><small>Para investigar</small><p>'+item.question+'</p></aside>';
     [item.amount,12,96,12,20,item.amount*.05,item.amount*.015].forEach((v,i)=>fields[i].value=String(Number(v.toFixed(2))));
     render();
   }
-  cases.forEach(item=>company.add(new Option(item.name)));
-  company.onchange = reset;
+  buttons.forEach((button,i)=>button.onclick = ()=>{
+    if (selected === i) return;
+    selected = i;
+    reset();
+  });
   el('reset').onclick = reset;
   form.oninput = render;
   form.onsubmit = e=>e.preventDefault();

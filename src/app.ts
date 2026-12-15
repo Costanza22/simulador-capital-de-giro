@@ -132,13 +132,13 @@ function renderChart() {
     context.lineTo(right, y);
     context.stroke();
   }
-  context.fillStyle = '#e8f1ed';
+  context.fillStyle = '#e2ecf5';
   context.beginPath();
   context.moveTo(left, top);
   context.lineTo(right, bottom);
   context.lineTo(left, bottom);
   context.fill();
-  context.strokeStyle = '#235c48';
+  context.strokeStyle = '#153e69';
   context.lineWidth = 2;
   context.beginPath();
   context.moveTo(left, top);
@@ -148,7 +148,7 @@ function renderChart() {
   const y = bottom - (bottom - top) * (balance / initialBalance);
   context.beginPath();
   context.arc(x, y, 5, 0, 2 * Math.PI);
-  context.fillStyle = '#235c48';
+  context.fillStyle = '#153e69';
   context.fill();
 }
 
