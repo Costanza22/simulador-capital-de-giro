@@ -19,8 +19,10 @@ Na aba **Estudos de caso**, escolha uma marca para abrir o histórico, as fontes
 | [Americanas](https://www1.folha.uol.com.br/mercado/2023/01/lista-de-credores-da-americanas-tem-quase-8000-nomes-e-divida-de-r-412-bilhoes.shtml) | R$ 41,2 bilhões | Lista de 7.967 credores de janeiro de 2023 |
 | [Oi](https://www1.folha.uol.com.br/mercado/2023/03/oi-pede-recuperacao-judicial-pela-2a-vez-e-declara-dividas-de-r-437-bi.shtml) | R$ 43,7 bilhões | Segundo pedido, em março de 2023 |
 | [123milhas](https://economia.uol.com.br/noticias/estadao-conteudo/2023/08/29/123milhas-entra-com-pedido-de-recuperacao-judicial-apos-problemas-em-pacotes-de-viagem.amp.htm) | R$ 2,3 bilhões | Pedido de agosto de 2023 |
+| [SouthRock](https://www1.folha.uol.com.br/amp/mercado/2023/11/veja-linha-do-tempo-da-crise-da-controladora-do-starbucks-no-brasil.shtml) | R$ 1,8 bilhão | Grupo que operava a Starbucks no Brasil em 2023 |
+| [Light S.A.](https://economia.uol.com.br/noticias/reuters/2023/05/12/light-entra-com-pedido-de-recuperacao-judicial-com-dividas-de-r11-bi.htm) | R$ 11 bilhões | Obrigações informadas pela holding em maio de 2023 |
 
-Os três valores de 2023 são recortes históricos. As estimativas de 2026 se referem aos grupos ou empresas descritos nas fontes de cada caso. Os valores podem ter mudado desde a apresentação dos pedidos. As fotos são ilustrativas.
+Os valores de 2023 são recortes históricos. As estimativas de 2026 se referem aos grupos ou empresas descritos nas fontes de cada caso. Os valores podem ter mudado desde a apresentação dos pedidos. As fotos são ilustrativas.
 
 ### Como ler a simulação
 
@@ -32,6 +34,12 @@ Informe valores em milhões de reais. Por exemplo, 140 representa R$ 140 milhõe
 - A referência usa a mesma dívida, caixa e geração mensal, com 18% ao ano por 48 meses, sem carência ou deságio. Taxas, prazos e caixa são premissas didáticas.
 
 **Exemplo com Casas Bahia.** Mantenha a taxa em 12% ao ano, o deságio em 20% e o prazo em 96 meses. Ao passar de zero para 12 meses de carência, os pagamentos no primeiro ano caem de R$ 3.215,61 milhões para R$ 1.575,90 milhões. Os juros totais sobem de R$ 6.369,26 milhões para R$ 7.157,21 milhões.
+
+## Antes e depois
+
+Os nove casos incluem fotos, legendas e links para as reportagens. As datas identificam os acontecimentos. A comparação pode mostrar unidades diferentes ou fotos de arquivo. Acesse diretamente [SouthRock](http://127.0.0.1:4173/casos.html#starbucks) e [Light](http://127.0.0.1:4173/casos.html#light).
+
+A [Zamp assumiu a operação brasileira em 2024](https://www.infomoney.com.br/business/mubadala-vai-voltar-a-expandir-rede-da-starbucks-no-brasil-em-2025/). A dívida usada no exercício pertence ao grupo SouthRock, sem atribuição à Starbucks global ou à Zamp.
 
 ## Economia
 
@@ -168,3 +176,5 @@ As marcas pertencem aos respectivos titulares e identificam os casos estudados. 
 
 
 Logos de [Americanas](https://commons.wikimedia.org/wiki/File:Lojas_Americanas_(2021).svg), [Oi](https://commons.wikimedia.org/wiki/File:Logotipo_da_Oi_(2022).svg), [123milhas](https://123milhas.com/), [HSBC](https://commons.wikimedia.org/wiki/File:HSBC_logo_(2018).svg) e [Wendy’s](https://pt.wikipedia.org/wiki/Ficheiro:Wendy%27s_logo.svg.png).
+
+Logos adicionais de [Starbucks](https://pt.wikipedia.org/wiki/Ficheiro:Starbucks_Corporation_Logo_2011.svg.png) e [Light](https://commons.wikimedia.org/wiki/File:Light_Servi%C3%A7os_Eletricidade.svg). Foto de [restaurante](https://images.unsplash.com/photo-1517248135467-4c7edcad34c4) na abertura da seção Economia. Cada legenda identifica a publicação de origem. Os direitos das imagens pertencem aos respectivos titulares.

@@ -154,7 +154,7 @@ tbody tr:hover{background:#f1f5fa}
 :focus-visible{outline:3px solid #ce632b;outline-offset:2px}
 
 /* Estudos */
-#companies{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:white;border:1px solid var(--line)}
+#companies{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));background:white;border:1px solid var(--line)}
 #companies button{margin:0;display:flex;justify-content:center;align-items:center;gap:.65rem;height:88px;min-width:0;overflow:hidden;background:white;border:0;border-right:1px solid var(--line);border-radius:0;color:#075442}
 #companies button:hover{background:#f4f7fa}
 #companies button[aria-pressed=true]{box-shadow:inset 0 -4px #b74420}
@@ -187,7 +187,7 @@ tbody tr:hover{background:#f1f5fa}
 .studies summary{cursor:pointer;font-weight:600}
 @media(max-width:960px){
   .studio{grid-template-columns:1fr}
-  #companies{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #companies{grid-template-columns:repeat(3,minmax(0,1fr))}
   #companies button{height:72px;border-bottom:1px solid var(--line)}
 }
 @media(max-width:720px){
@@ -239,9 +239,48 @@ tbody tr:hover{background:#f1f5fa}
 @media(max-width:760px){
   nav{gap:1rem}
   nav a{font-size:.84rem}
-  #companies,.stories,.lab{grid-template-columns:1fr}
+  .stories,.lab{grid-template-columns:1fr}
   #companies{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stories,.lab{gap:1.5rem}
 }
 @media(max-width:360px){nav{gap:.65rem}nav a{font-size:.78rem}}
 @media print{.economy main>*{display:block!important}.economy .lab{color:black;background:white}}
+
+/* Fotografias e fontes */
+.eras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.eras figure{display:flex;flex-direction:column;margin:0;min-width:0;background:#fff;border:1px solid var(--line)}
+.eras img,.stories .eras img{display:block;width:100%;height:auto;aspect-ratio:2.3;object-fit:cover}
+.eras figure>a{cursor:zoom-in}
+.eras figcaption{display:flex;flex-direction:column;align-items:flex-start;padding:.9rem 1.1rem;flex:1}
+.eras figcaption p{margin:.35rem 0 .65rem;line-height:1.4}
+.eras figcaption a,.fieldnote a{color:var(--accent);margin-top:auto;font-size:.9rem}
+.photo-note{margin:.65rem 0 1.7rem;font-size:.83rem;color:var(--muted)}
+.fieldnote{display:grid;grid-template-columns:1fr 2fr;gap:1.6rem;margin:2rem 0;padding:1.6rem 0;border-top:1px solid var(--line)}
+.fieldnote h2,.fieldnote p{margin:.7rem 0}
+.stories .eras{gap:.6rem;flex:0}
+@media(min-width:761px){.stories article h2{min-height:2.4em}}
+.stories .eras img{aspect-ratio:1.55}
+.stories .eras figcaption{padding:.75rem;font-size:.93rem}
+#companies button:nth-child(2){flex-direction:column;gap:2px;font-size:.78rem}
+#companies button:nth-child(2)>img{height:40px;width:70%}
+#companies button:nth-child(4) img{height:auto}
+#companies button:nth-child(9) img{width:82%}
+@media(max-width:1100px){
+ #companies{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #companies button{height:76px}
+ #companies button:nth-child(4) img{max-width:146px}
+ .fieldnote{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .eras{gap:.6rem}
+ .eras img,.stories .eras img{aspect-ratio:1.4}
+ .eras figcaption,.stories .eras figcaption{padding:.65rem;font-size:.9rem}
+ .eras small{letter-spacing:.05em}
+ #companies button:nth-child(3) img{width:90%;height:16px}
+ #companies button:nth-child(8) img{height:42px}
+ #companies button img{width:90%}
+}
+@media(max-width:360px){
+ .eras{grid-template-columns:1fr}
+ #companies button{padding-inline:2px}
+}
