@@ -43,9 +43,19 @@ A [Zamp assumiu a operação brasileira em 2024](https://www.infomoney.com.br/bu
 
 ## Economia
 
-![Estudos do HSBC e da Wendy’s](docs/economia.jpg)
+![Seletor de empresas e estudo da Ford](docs/economia.jpg)
 
-A [aba Economia](http://127.0.0.1:4173/economia.html) compara a venda da operação do HSBC ao Bradesco em 2016 e o fechamento das lojas brasileiras da Wendy’s em 2019. Os artigos distinguem os motivos divulgados pelas empresas das hipóteses de análise. Um exercício com valores fictícios calcula os pedidos diários necessários para cobrir os custos de uma loja.
+Na [aba Economia](http://127.0.0.1:4173/economia.html), selecione uma das cinco marcas. O endereço acompanha a escolha para que você possa compartilhar o caso. As fotos abrem em uma janela com navegação pelas setas e fechamento por Esc.
+
+| Empresa | Decisão estudada |
+| --- | --- |
+| [Ford](http://127.0.0.1:4173/economia.html#ford) | Fim da fabricação local e manutenção das vendas |
+| [Walmart](http://127.0.0.1:4173/economia.html#walmart) | Venda de controle à Advent e mudança para BIG |
+| [Forever 21](http://127.0.0.1:4173/economia.html#forever) | Fechamento das lojas e pressão sobre margens |
+| [HSBC](http://127.0.0.1:4173/economia.html#hsbc) | Venda do varejo ao Bradesco |
+| [Wendy’s](http://127.0.0.1:4173/economia.html#wendys) | Fim das lojas brasileiras e exercício de ponto de equilíbrio |
+
+As três novas análises incluem perguntas com respostas comentadas. Os exemplos numéricos são didáticos e as fontes aparecem em cada artigo.
 
 ## Simulador de empréstimos
 
@@ -178,3 +188,5 @@ As marcas pertencem aos respectivos titulares e identificam os casos estudados. 
 Logos de [Americanas](https://commons.wikimedia.org/wiki/File:Lojas_Americanas_(2021).svg), [Oi](https://commons.wikimedia.org/wiki/File:Logotipo_da_Oi_(2022).svg), [123milhas](https://123milhas.com/), [HSBC](https://commons.wikimedia.org/wiki/File:HSBC_logo_(2018).svg) e [Wendy’s](https://pt.wikipedia.org/wiki/Ficheiro:Wendy%27s_logo.svg.png).
 
 Logos adicionais de [Starbucks](https://pt.wikipedia.org/wiki/Ficheiro:Starbucks_Corporation_Logo_2011.svg.png) e [Light](https://commons.wikimedia.org/wiki/File:Light_Servi%C3%A7os_Eletricidade.svg). Foto de [restaurante](https://images.unsplash.com/photo-1517248135467-4c7edcad34c4) na abertura da seção Economia. Cada legenda identifica a publicação de origem. Os direitos das imagens pertencem aos respectivos titulares.
+
+Marcas na seção Economia · [Ford](https://commons.wikimedia.org/wiki/File:Ford_logo_flat.svg), [Walmart](https://commons.wikimedia.org/wiki/File:Walmart_logo_(2025).svg) e [Forever 21](https://commons.wikimedia.org/wiki/File:Forever_21_logo.svg).

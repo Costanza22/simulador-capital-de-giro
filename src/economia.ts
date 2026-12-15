@@ -4,6 +4,27 @@ export function orders(fixed:number, price:number, variable:number) {
 }
 
 if (typeof document !== 'undefined') {
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.brands a'));
+  const articles = document.querySelectorAll<HTMLElement>('.stories article');
+  function showCompany() {
+    const active = links.find(link=>link.hash === location.hash) ?? links[0];
+    for (const link of links) {
+      if (link === active) link.setAttribute('aria-current','true');
+      else link.removeAttribute('aria-current');
+    }
+    for (const article of articles) article.hidden = '#' + article.id !== active.hash;
+    document.querySelector<HTMLElement>('.lab')!.hidden = active.hash !== '#wendys';
+  }
+  for (const link of links) link.addEventListener('click',event=>{
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.hash !== link.hash) history.pushState(null,'',link.hash);
+    showCompany();
+  });
+  window.addEventListener('popstate',showCompany);
+  window.addEventListener('hashchange',showCompany);
+  showCompany();
+
   const shop = document.querySelector<HTMLFormElement>('#shop')!;
   const answer = document.querySelector<HTMLOutputElement>('#answer')!;
   function update() {
