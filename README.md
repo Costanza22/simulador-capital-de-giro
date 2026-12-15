@@ -1,17 +1,36 @@
-# Simulador de capital de giro
+# Capital de Giro
 
-Simulador de empréstimos em TypeScript com interface responsiva em português. Compare a aplicação de juros e correção monetária em cinco modalidades e acompanhe cada parcela até a quitação. Os cálculos rodam no navegador.
+Simulador de empréstimos e laboratório de reestruturação de dívidas em TypeScript. Os cálculos rodam no navegador. A aplicação usa arquivos locais para fotos e marcas e dispensa cadastro, banco de dados e serviços externos.
 
-## O que o cliente pediu
+![Simulador com formulário, parcelas e evolução do saldo](docs/simulador.jpg)
 
-- Informar o valor do empréstimo em reais, a taxa anual de juros, o número de parcelas e o mês e ano da concessão.
-- Escolher uma das cinco modalidades pré ou pós-fixadas descritas no e-book de capital de giro.
-- Informar a taxa mensal de correção monetária nas modalidades C, D e E.
-- Considerar a liberação no primeiro dia do mês da concessão. A primeira parcela vence no dia 1 do mês seguinte, e as demais também vencem no dia 1.
-- Usar a mesma amortização em todas as parcelas, com juros compostos por dias corridos em base anual de 365 dias e correção mensal em base de 30 dias.
-- Entregar um projeto em TypeScript, com interface responsiva e código no GitHub.
+## Estudos de caso
 
-## O que o simulador oferece
+![Seletor de empresas e comparação de caixa](docs/casos.jpg)
+
+Na aba **Estudos de caso**, escolha uma marca para abrir o histórico, as fontes e uma pergunta de análise. Ao trocar de empresa, o formulário volta às hipóteses iniciais do caso escolhido.
+
+| Caso | Estimativa histórica no pedido | Exercício |
+| --- | ---: | --- |
+| Casas Bahia | R$ 17,3 bilhões | Comparar o primeiro ano com e sem carência |
+| Habib’s e Ragazzo (Gennius) | R$ 265,2 milhões | Reduzir a geração mensal de caixa pela metade |
+| Tok&Stok e Mobly (Toky) | R$ 1,12 bilhão | Alongar o prazo de 60 para 120 meses |
+| Marabraz | R$ 140 milhões | Estimar o deságio necessário para preservar o caixa |
+
+As estimativas de 2026 se referem aos grupos ou empresas descritos nas fontes de cada caso. Os valores podem ter mudado desde a apresentação dos pedidos. As fotos são ilustrativas.
+
+### Como ler a simulação
+
+Informe valores em milhões de reais. Por exemplo, 140 representa R$ 140 milhões. O modelo agrega a dívida em um único contrato hipotético e não reproduz o plano de recuperação nem distingue classes de credores.
+
+- O deságio reduz o principal antes da primeira parcela. A taxa mensal equivalente é `(1 + taxa_anual / 100) ** (1 / 12) - 1`.
+- Durante a carência, a empresa paga apenas os juros mensais. A amortização constante ocorre nos meses restantes do prazo total.
+- O caixa mensal soma a geração livre ao saldo anterior e desconta o pagamento. O maior déficit indica a necessidade máxima de recursos, sem custo de refinanciamento.
+- A referência usa a mesma dívida, caixa e geração mensal, com 18% ao ano por 48 meses, sem carência ou deságio. Taxas, prazos e caixa são premissas didáticas.
+
+**Exemplo com Casas Bahia.** Mantenha a taxa em 12% ao ano, o deságio em 20% e o prazo em 96 meses. Ao passar de zero para 12 meses de carência, os pagamentos no primeiro ano caem de R$ 3.215,61 milhões para R$ 1.575,90 milhões. Os juros totais sobem de R$ 6.369,26 milhões para R$ 7.157,21 milhões.
+
+## Simulador de empréstimos
 
 - Formulário com a descrição da modalidade escolhida e taxa de correção usada nas modalidades C, D e E.
 - Comparativo das cinco modalidades com os mesmos dados de entrada, incluindo total a pagar, primeira e última parcela e diferença em relação ao menor total.
@@ -99,13 +118,13 @@ Use Node.js 24 ou superior. O projeto não exige instalação de pacotes. No ter
 npm start
 ```
 
-Abra o [simulador local](http://127.0.0.1:4173).
+Abra o [simulador local](http://127.0.0.1:4173) ou os [estudos de caso](http://127.0.0.1:4173/casos.html).
 
 | Comando | Resultado |
 | --- | --- |
 | `npm start` | Gera os arquivos estáticos e inicia o servidor local. |
 | `npm run build` | Gera os arquivos prontos para hospedagem em `dist/`. |
-| `npm test` | Verifica as cinco modalidades, datas e quitação do saldo. |
+| `npm test` | Verifica as cinco modalidades, datas, quitação, carência, deságio e projeção de caixa. |
 
 ## Estrutura do projeto
 
@@ -113,7 +132,10 @@ Abra o [simulador local](http://127.0.0.1:4173).
 | --- | --- |
 | `src/loan.ts` | Cálculos, validação e calendário de pagamentos. |
 | `src/app.ts` | Formulário, resumo, gráfico, filtro e exportação. |
-| `index.html` | Estrutura da página. |
+| `index.html` | Página do simulador de empréstimos. |
+| `casos.html` e `src/casos.ts` | Empresas, fontes, projeções e fluxo de caixa. |
+| `test/casos.test.mjs` | Testes do modelo de reestruturação. |
+| `assets/` e `docs/` | Imagens da aplicação e capturas para a documentação. |
 | `style.css` | Estilos e regras de responsividade. |
 | `scripts/build.mjs` | Geração dos arquivos estáticos. |
 | `scripts/serve.mjs` | Servidor de desenvolvimento. |
@@ -126,4 +148,11 @@ Abra o [simulador local](http://127.0.0.1:4173).
 3. **Regras específicas para tarifas e tributos.** Automatizar a incidência quando as alíquotas, bases, datas e demais critérios forem definidos.
 4. **Despesas financiadas.** Permitir que custos elegíveis sejam incorporados ao saldo inicial, com regras explícitas de amortização e encargos.
 5. **Comparação entre propostas.** Comparar cenários com prazos, taxas e valores diferentes, além das modalidades de um mesmo cenário.
+
+
+## Imagens e marcas
+
+Fotografias do Unsplash de [arquitetura comercial](https://images.unsplash.com/photo-1486406146926-c627a92ad1ab) e [varejo](https://images.unsplash.com/photo-1441986300917-64674bd600d8).
+
+As marcas pertencem aos respectivos titulares e identificam os casos estudados. Arquivos de [Casas Bahia](https://commons.wikimedia.org/wiki/File:Casas_Bahia_logo_2020.svg), [Habib’s](https://pt.wikipedia.org/wiki/Ficheiro:Logotipo_do_Habib%27s_%282021%29.svg), [Tok&Stok](https://www.tokstok.com.br/tokstok.svg), [Mobly](https://new-static.mobly.com.br/_next/static/media/logo-mobly.1d19fc99.svg) e [Marabraz](https://seeklogo.com/vector-logo/85311/lojas-marabraz). O ícone do [Ragazzo](https://www1.deliveryragazzo.com.br/) foi obtido pelo serviço de favicons do Google.
 
