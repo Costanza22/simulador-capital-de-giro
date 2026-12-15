@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Economia | Capital de Giro</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./favicon.svg">
+<script type="module" src="./economia.js"></script>
+</head>
+<body class="economy">
+<header class="top"><div class="wrap mast">
+  <a class="identity" href="./index.html">Capital de Giro<span>.</span></a>
+  <nav aria-label="Principal"><a href="./index.html">Simulador</a><a href="./casos.html">Estudos de caso</a><a href="./economia.html" aria-current="page">Economia</a></nav>
+</div></header>
+<main class="wrap">
+<header class="cover">
+<div><small>Economia • Estratégia empresarial</small>
+<h1>Por que sair do Brasil?</h1>
+<p>Um banco vendeu sua rede. Uma franquia fechou as portas. O que cada decisão revela?</p></div>
+<img src="./assets/city.jpg" alt="">
+</header>
+<div class="stories">
+<article>
+<header><img src="./assets/hsbc.svg" alt="HSBC"><small>Banco • 2015–2016</small></header>
+<h2>O HSBC saiu do varejo, mas continuou no país</h2>
+<p>Em agosto de 2015, o HSBC anunciou a venda de sua operação brasileira ao Bradesco. A transação foi concluída em 1º de julho de 2016. O banco manteve presença no Brasil para atender às necessidades internacionais de clientes corporativos.</p>
+<h3>Por que vender?</h3>
+<p>O grupo declarou que queria simplificar sua rede global. Estimava reduzir em cerca de US$ 37 bilhões os ativos ponderados pelo risco. Essa medida indica quanto risco os ativos representam para fins de capital regulatório. Ela é diferente do preço da venda.</p>
+<p>Para entender a decisão, pense no custo de oportunidade. Ao vender a rede local, o grupo podia direcionar capital para outras operações e continuar atendendo empresas que fazem negócios entre países.</p>
+<aside>Se o banco mantivesse as agências, quanto precisaria ganhar com elas para justificar o capital empregado?</aside>
+<footer>Fontes do HSBC · <a href="https://www.hsbc.com/-/files/hsbc/investors/results-and-announcements/stock-exchange-announcements/2015/august/sea-150803-sale-of-brazil-business.pdf#page=1">Anúncio da venda</a> · <a href="https://www.hsbc.com/-/files/hsbc/investors/results-and-announcements/stock-exchange-announcements/2016/july/sea-160701-hsbc-completes-sale-of-brazil-business.pdf#page=1">Conclusão da operação</a></footer>
+</article>
+<article>
+<header><img src="./assets/wendys.png" alt="Wendy’s"><small>Alimentação • 2016–2019</small></header>
+<h2>O que sabemos sobre o fechamento da Wendy’s?</h2>
+<p>A rede chegou ao Brasil em 2016. Suas quatro lojas no estado de São Paulo fecharam em 2019, encerrando a operação brasileira daquele período. A Infinity Services administrava a marca no país.</p>
+<h3>Por que as lojas fecharam?</h3>
+<p>Em janeiro de 2020, a empresa confirmou o fechamento ao InfoMoney sem explicar a decisão. As reportagens citadas não permitem atribuir a saída a aluguel, concorrência ou falta de clientes.</p>
+<p>Uma forma de investigar a viabilidade de uma loja é calcular quanto sobra de cada pedido depois de pagar insumos, embalagens e comissões. Essa contribuição precisa cobrir despesas fixas, como aluguel e salários.</p>
+<aside>Se a comissão do delivery aumenta e o preço permanece igual, quantos pedidos extras uma loja precisa vender?</aside>
+<footer>Reportagens · <a href="https://www.infomoney.com.br/negocios/wendys-fecha-todas-as-unidades-no-brasil/">InfoMoney</a> · <a href="https://vejasp.abril.com.br/comida-bebida/wendys-fechou-lanchonete/">Veja São Paulo</a></footer>
+</article>
+</div>
+<section class="lab">
+<div><small>Exercício • Loja fictícia</small>
+<h2>Quantos pedidos pagam as contas?</h2>
+<p>Os valores são ilustrativos e não representam as contas da Wendy’s. Considere 30 dias de funcionamento por mês.</p>
+<output id="answer" aria-live="polite"></output></div>
+<form id="shop">
+<label>Custos fixos por mês (R$)<input type="number" min="0" max="100000000" step=".01" required value="90000"></label>
+<label>Receita por pedido (R$)<input type="number" min=".01" max="100000" step=".01" required value="40"></label>
+<label>Custo variável por pedido (R$)<input type="number" min="0" max="100000" step=".01" required value="25"></label>
+<button type="reset">Restaurar exemplo</button>
+</form>
+</section>
+</main>
+</body>
+</html>

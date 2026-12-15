@@ -3,6 +3,8 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 const files = new Map([
   ['/', ['index.html', 'text/html']],
+  ['/economia.html', ['economia.html', 'text/html']],
+  ['/economia.js', ['economia.js', 'text/javascript']],
   ['/casos.html', ['casos.html', 'text/html']],
   ['/casos.js', ['casos.js', 'text/javascript']],
   ['/app.js', ['app.js', 'text/javascript']],
@@ -10,8 +12,8 @@ const files = new Map([
   ['/style.css', ['style.css', 'text/css']],
   ['/favicon.svg', ['favicon.svg', 'image/svg+xml']],
 ]);
-for (const name of ['casas.svg','hab.svg','tok.svg','mob.svg','rag.png','mar.png','city.jpg','retail.jpg']) {
-  const type = name.endsWith('.svg') ? 'svg+xml' : name.endsWith('.jpg') ? 'jpeg' : 'png';
+for (const name of ['casas.svg','hab.svg','tok.svg','mob.svg','rag.png','mar.png','city.jpg','retail.jpg','americanas.svg','oi.svg','milhas.avif','hsbc.svg','wendys.png']) {
+  const type = name.endsWith('.avif') ? 'avif' : name.endsWith('.svg') ? 'svg+xml' : name.endsWith('.jpg') ? 'jpeg' : 'png';
   files.set('/assets/' + name, ['assets/' + name, 'image/' + type]);
 }
 files.set('/index.html', files.get('/'));

@@ -22,6 +22,24 @@ const cases = [
     context: 'Em agosto de 2026, a varejista protocolou o pedido de recuperação judicial com dívida estimada em R$ 140 milhões.',
     question: 'Qual o menor deságio que mantém o caixa positivo com prazo de 48 meses?',
     sources: {'Exame • agosto de 2026':'https://exame.com/negocios/marabraz-protocola-pedido-de-recuperacao-judicial-dividas-estimadas-sao-de-r-140-milhoes/'}
+  },
+  {
+    name: 'Americanas', amount: 41200,
+    context: 'Em 25 de janeiro de 2023, após a divulgação de irregularidades contábeis, a Americanas apresentou uma lista com 7.967 credores e R$ 41,2 bilhões em débitos. O exercício usa essa lista. Os cerca de R$ 20 bilhões em irregularidades são outra medida. Em outubro de 2026, a Justiça decretou o encerramento da recuperação.',
+    question: 'Mantendo os juros e o prazo, compare deságios de 20% e 40%. Quanto cai o pagamento do primeiro ano? Quanto os credores deixam de receber em principal?',
+    sources: {'Folha • lista de credores':'https://www1.folha.uol.com.br/mercado/2023/01/lista-de-credores-da-americanas-tem-quase-8000-nomes-e-divida-de-r-412-bilhoes.shtml','Agência Brasil • encerramento':'https://agenciabrasil.ebc.com.br/economia/noticia/2026-10/justica-decreta-fim-da-recuperacao-judicial-da-americanas'}
+  },
+  {
+    name: 'Oi', amount: 43700,
+    context: 'Depois do primeiro pedido em 2016, a Oi voltou à recuperação judicial em março de 2023. A companhia declarou R$ 43,7 bilhões em dívidas no segundo pedido. A simulação parte desse valor histórico, sem somar os débitos de 2016.',
+    question: 'Com geração mensal de R$ 500 milhões, compare 96 e 144 meses. O alívio na maior parcela compensa o aumento dos juros totais?',
+    sources: {'Folha • março de 2023':'https://www1.folha.uol.com.br/mercado/2023/03/oi-pede-recuperacao-judicial-pela-2a-vez-e-declara-dividas-de-r-437-bi.shtml','TJRJ • segundo plano':'https://www3.tjrj.jus.br/gedcacheweb/default.aspx?GEDID=00044F4D90F350D1F601B2B9776E0FFEAF01C5180E064705&UZIP=1#page=1'}
+  },
+  {
+    name: '123milhas', amount: 2300,
+    context: 'Em agosto de 2023, após suspender a emissão de viagens promocionais já vendidas, a 123milhas pediu recuperação judicial. O pedido indicava cerca de R$ 2,3 bilhões em dívidas. Receber antes de emitir uma passagem expõe a agência a aumentos no preço de compra.',
+    question: 'Simule uma queda da geração livre mensal de R$ 34,5 milhões para R$ 15 milhões. Em qual mês falta caixa? Aumentar a carência para 24 meses resolve o déficit?',
+    sources: {'Estadão via UOL • agosto de 2023':'https://economia.uol.com.br/noticias/estadao-conteudo/2023/08/29/123milhas-entra-com-pedido-de-recuperacao-judicial-apos-problemas-em-pacotes-de-viagem.amp.htm','Folha • pedido':'https://www1.folha.uol.com.br/mercado/2023/08/123milhas-pede-recuperacao-judicial.shtml'}
   }
 ];
 

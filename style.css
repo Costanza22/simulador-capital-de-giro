@@ -154,7 +154,7 @@ tbody tr:hover{background:#f1f5fa}
 :focus-visible{outline:3px solid #ce632b;outline-offset:2px}
 
 /* Estudos */
-#companies{display:grid;grid-template-columns:repeat(4,1fr);background:white;border:1px solid var(--line)}
+#companies{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:white;border:1px solid var(--line)}
 #companies button{margin:0;display:flex;justify-content:center;align-items:center;gap:.65rem;height:88px;min-width:0;overflow:hidden;background:white;border:0;border-right:1px solid var(--line);border-radius:0;color:#075442}
 #companies button:hover{background:#f4f7fa}
 #companies button[aria-pressed=true]{box-shadow:inset 0 -4px #b74420}
@@ -164,7 +164,7 @@ tbody tr:hover{background:#f1f5fa}
 #companies span img{width:16px;height:16px}
 #companies button:nth-child(3){flex-direction:column}
 #companies button:nth-child(3) img{height:21px}
-#companies button:last-child img{height:auto;max-width:160px;mix-blend-mode:multiply}
+#companies button:nth-child(4) img{height:auto;max-width:160px;mix-blend-mode:multiply}
 #history,.studio{display:grid;grid-template-columns:1.3fr 1fr;gap:2rem}
 #history{padding:2rem 0;align-items:center}
 #history h2{font-size:2rem;margin:.3rem 0}
@@ -187,7 +187,7 @@ tbody tr:hover{background:#f1f5fa}
 .studies summary{cursor:pointer;font-weight:600}
 @media(max-width:960px){
   .studio{grid-template-columns:1fr}
-  #companies{grid-template-columns:repeat(2,1fr)}
+  #companies{grid-template-columns:repeat(4,minmax(0,1fr))}
   #companies button{height:72px;border-bottom:1px solid var(--line)}
 }
 @media(max-width:720px){
@@ -207,7 +207,7 @@ tbody tr:hover{background:#f1f5fa}
 }
 @media(max-width:480px){
   #proposal{grid-template-columns:1fr}
-  #companies button:last-child img{max-width:125px}
+  #companies button:nth-child(4) img{max-width:125px}
   .metrics div{flex-wrap:wrap}
 }
 @media print{
@@ -215,3 +215,33 @@ tbody tr:hover{background:#f1f5fa}
   .studies main .cover img,.studies main #companies,.studies #reset{display:none}
   .studies .scroll{max-height:none;overflow:visible}
 }
+
+#companies button{border-bottom:1px solid var(--line)}
+#companies button:nth-child(4) img{width:86%}
+#companies button:nth-child(7) img{max-width:145px}
+.stories,.lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem}
+.stories article{display:flex;flex-direction:column;gap:1rem}
+.stories article header{background:white;padding:1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.stories img{width:35%;height:78px;object-fit:contain}
+.economy h2{font-size:clamp(1.65rem,2.4vw,2.2rem)}
+.economy h3{margin:0;font-size:1.05rem}
+.economy p{line-height:1.65}
+.stories aside{border-left:2px solid #b74420;padding-left:1rem;font:1.22rem/1.35 Georgia,serif;margin-top:auto}
+.stories a{color:var(--accent)}
+.stories footer{font-size:.9rem}
+.lab{background:#122f4c;color:white;padding:clamp(1rem,3vw,2.5rem);margin:2rem 0}
+.lab small{color:#ffb797}
+.lab h2,.lab output{display:block;margin:1rem 0}
+.lab output{font:1.45rem/1.35 Georgia,serif;color:#ffceac}
+#shop{margin:0}
+#shop input{background:white;color:#14283b;padding:.5rem;margin-top:.3rem}
+#shop button{border:1px solid #95aabe}
+@media(max-width:760px){
+  nav{gap:1rem}
+  nav a{font-size:.84rem}
+  #companies,.stories,.lab{grid-template-columns:1fr}
+  #companies{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stories,.lab{gap:1.5rem}
+}
+@media(max-width:360px){nav{gap:.65rem}nav a{font-size:.78rem}}
+@media print{.economy main>*{display:block!important}.economy .lab{color:black;background:white}}

@@ -10,14 +10,17 @@ Simulador de empréstimos e laboratório de reestruturação de dívidas em Type
 
 Na aba **Estudos de caso**, escolha uma marca para abrir o histórico, as fontes e uma pergunta de análise. Ao trocar de empresa, o formulário volta às hipóteses iniciais do caso escolhido.
 
-| Caso | Estimativa histórica no pedido | Exercício |
+| Caso | Dívida histórica de referência | Exercício |
 | --- | ---: | --- |
 | Casas Bahia | R$ 17,3 bilhões | Comparar o primeiro ano com e sem carência |
 | Habib’s e Ragazzo (Gennius) | R$ 265,2 milhões | Reduzir a geração mensal de caixa pela metade |
 | Tok&Stok e Mobly (Toky) | R$ 1,12 bilhão | Alongar o prazo de 60 para 120 meses |
 | Marabraz | R$ 140 milhões | Estimar o deságio necessário para preservar o caixa |
+| [Americanas](https://www1.folha.uol.com.br/mercado/2023/01/lista-de-credores-da-americanas-tem-quase-8000-nomes-e-divida-de-r-412-bilhoes.shtml) | R$ 41,2 bilhões | Lista de 7.967 credores de janeiro de 2023 |
+| [Oi](https://www1.folha.uol.com.br/mercado/2023/03/oi-pede-recuperacao-judicial-pela-2a-vez-e-declara-dividas-de-r-437-bi.shtml) | R$ 43,7 bilhões | Segundo pedido, em março de 2023 |
+| [123milhas](https://economia.uol.com.br/noticias/estadao-conteudo/2023/08/29/123milhas-entra-com-pedido-de-recuperacao-judicial-apos-problemas-em-pacotes-de-viagem.amp.htm) | R$ 2,3 bilhões | Pedido de agosto de 2023 |
 
-As estimativas de 2026 se referem aos grupos ou empresas descritos nas fontes de cada caso. Os valores podem ter mudado desde a apresentação dos pedidos. As fotos são ilustrativas.
+Os três valores de 2023 são recortes históricos. As estimativas de 2026 se referem aos grupos ou empresas descritos nas fontes de cada caso. Os valores podem ter mudado desde a apresentação dos pedidos. As fotos são ilustrativas.
 
 ### Como ler a simulação
 
@@ -29,6 +32,12 @@ Informe valores em milhões de reais. Por exemplo, 140 representa R$ 140 milhõe
 - A referência usa a mesma dívida, caixa e geração mensal, com 18% ao ano por 48 meses, sem carência ou deságio. Taxas, prazos e caixa são premissas didáticas.
 
 **Exemplo com Casas Bahia.** Mantenha a taxa em 12% ao ano, o deságio em 20% e o prazo em 96 meses. Ao passar de zero para 12 meses de carência, os pagamentos no primeiro ano caem de R$ 3.215,61 milhões para R$ 1.575,90 milhões. Os juros totais sobem de R$ 6.369,26 milhões para R$ 7.157,21 milhões.
+
+## Economia
+
+![Estudos do HSBC e da Wendy’s](docs/economia.jpg)
+
+A [aba Economia](http://127.0.0.1:4173/economia.html) compara a venda da operação do HSBC ao Bradesco em 2016 e o fechamento das lojas brasileiras da Wendy’s em 2019. Os artigos distinguem os motivos divulgados pelas empresas das hipóteses de análise. Um exercício com valores fictícios calcula os pedidos diários necessários para cobrir os custos de uma loja.
 
 ## Simulador de empréstimos
 
@@ -134,6 +143,7 @@ Abra o [simulador local](http://127.0.0.1:4173) ou os [estudos de caso](http://1
 | `src/app.ts` | Formulário, resumo, gráfico, filtro e exportação. |
 | `index.html` | Página do simulador de empréstimos. |
 | `casos.html` e `src/casos.ts` | Empresas, fontes, projeções e fluxo de caixa. |
+| `economia.html` e `src/economia.ts` | Estudos econômicos e ponto de equilíbrio. |
 | `test/casos.test.mjs` | Testes do modelo de reestruturação. |
 | `assets/` e `docs/` | Imagens da aplicação e capturas para a documentação. |
 | `style.css` | Estilos e regras de responsividade. |
@@ -156,3 +166,5 @@ Fotografias do Unsplash de [arquitetura comercial](https://images.unsplash.com/p
 
 As marcas pertencem aos respectivos titulares e identificam os casos estudados. Arquivos de [Casas Bahia](https://commons.wikimedia.org/wiki/File:Casas_Bahia_logo_2020.svg), [Habib’s](https://pt.wikipedia.org/wiki/Ficheiro:Logotipo_do_Habib%27s_%282021%29.svg), [Tok&Stok](https://www.tokstok.com.br/tokstok.svg), [Mobly](https://new-static.mobly.com.br/_next/static/media/logo-mobly.1d19fc99.svg) e [Marabraz](https://seeklogo.com/vector-logo/85311/lojas-marabraz). O ícone do [Ragazzo](https://www1.deliveryragazzo.com.br/) foi obtido pelo serviço de favicons do Google.
 
+
+Logos de [Americanas](https://commons.wikimedia.org/wiki/File:Lojas_Americanas_(2021).svg), [Oi](https://commons.wikimedia.org/wiki/File:Logotipo_da_Oi_(2022).svg), [123milhas](https://123milhas.com/), [HSBC](https://commons.wikimedia.org/wiki/File:HSBC_logo_(2018).svg) e [Wendy’s](https://pt.wikipedia.org/wiki/Ficheiro:Wendy%27s_logo.svg.png).
