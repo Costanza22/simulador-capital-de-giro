@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudos de caso | Capital de giro</title>
+<link rel="stylesheet" href="./style.css">
+<style>
+main.wrap{max-width:1060px;padding:2rem 0}
+a{color:var(--accent)}
+.panel{padding:clamp(1rem,3vw,2rem);margin:1rem 0}
+#history{background:#143e32;color:white;border:0}
+#history a{color:#acf4ce}
+#history p{max-width:76ch}
+form{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr))}
+input,select{display:block;width:100%;border:1px solid #9caea5;border-radius:6px;padding:.6rem;margin-top:.3rem;background-color:white}
+input:focus,select:focus{outline:2px solid var(--accent)}
+select{max-width:26rem}
+button{align-self:end}
+.scroll{overflow:auto;max-height:25rem}
+#signal{padding:1rem;background:#d7f3e7;border-radius:6px}
+#signal.warn{background:#ffead4}
+h1{margin:1rem 0}
+td:last-child{font-weight:650}
+summary{cursor:pointer;font-weight:650}
+</style>
+<main class="wrap">
+<a href="./">← Simulador de empréstimo</a>
+<h1>Reestruturação de dívidas</h1>
+<label for="company">Estudo de caso</label><select id="company"></select>
+<section class="panel" id="history"></section>
+<section class="panel">
+<h2>Monte uma proposta</h2>
+<p>Valores em milhões de reais. O exercício trata a estimativa histórica como uma dívida única. Taxas, prazos e caixa são hipóteses didáticas e não reproduzem os planos das empresas.</p>
+<form id="proposal">
+<label>Dívida (R$ mi)<input required type="number" id="principal" min="0.01" max="1000000" step="0.01"></label>
+<label>Juros efetivos (% ao ano)<input required type="number" id="rate" min="0" max="100" step="0.01"></label>
+<label>Prazo total (meses)<input required type="number" id="term" min="1" max="360" step="1"></label>
+<label>Carência de principal (meses)<input required type="number" id="grace" min="0" max="359" step="1"></label>
+<label>Deságio (%)<input required type="number" id="cut" min="0" max="100" step="0.01"></label>
+<label>Caixa inicial (R$ mi)<input required type="number" id="cash" min="0" max="1000000" step="0.01"></label>
+<label>Geração mensal livre (R$ mi)<input required type="number" id="flow" min="-1000000" max="1000000" step="0.01"></label>
+<button type="button" id="reset">Restaurar exemplo</button>
+</form>
+</section>
+<section class="panel">
+<h2>Impacto no caixa</h2>
+<p>Referência hipotética com a mesma dívida e caixa, juros de 18% ao ano e 48 meses, sem carência ou deságio.</p>
+<p role="status" id="signal"></p>
+<div id="results"></div>
+</section>
+<details class="panel"><summary>Como interpretar os resultados</summary>
+<p>O deságio reduz o principal na data inicial. A taxa mensal equivalente é (1 + taxa anual em decimal) elevada a 1/12, menos 1. Os juros sobre o saldo são pagos todo mês, inclusive na carência. O principal é dividido igualmente pelos meses restantes.</p>
+<p>O caixa recebe a geração livre antes de cada pagamento. Um saldo negativo indica necessidade de financiamento, sem juros adicionais sobre o déficit. A projeção continua até o fim do contrato. Totais nominais sem impostos ou tarifas, arredondados apenas para exibição. O modelo não diferencia classes de credores ou dívidas fora do plano.</p>
+</details>
+</main>
+<script type="module" src="./casos.js"></script>
+</html>

@@ -3,6 +3,8 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 const files = new Map([
   ['/', ['index.html', 'text/html']],
+  ['/casos.html', ['casos.html', 'text/html']],
+  ['/casos.js', ['casos.js', 'text/javascript']],
   ['/app.js', ['app.js', 'text/javascript']],
   ['/loan.js', ['loan.js', 'text/javascript']],
   ['/style.css', ['style.css', 'text/css']],
