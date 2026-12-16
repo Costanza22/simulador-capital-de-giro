@@ -43,19 +43,22 @@ A [Zamp assumiu a operação brasileira em 2024](https://www.infomoney.com.br/bu
 
 ## Economia
 
-![Seletor de empresas e estudo da Ford](docs/economia.jpg)
+![Seletor de empresas e estudo da Kodak](docs/economia.jpg)
 
-Na [aba Economia](http://127.0.0.1:4173/economia.html), selecione uma das cinco marcas. O endereço acompanha a escolha para que você possa compartilhar o caso. As fotos abrem em uma janela com navegação pelas setas e fechamento por Esc.
+Na [aba Economia](http://127.0.0.1:4173/economia.html), selecione uma das oito marcas. O endereço acompanha a escolha para que você possa compartilhar o caso. As fotos abrem em uma janela com navegação pelas setas e fechamento por Esc.
 
 | Empresa | Decisão estudada |
 | --- | --- |
+| [Kodak](http://127.0.0.1:4173/economia.html#kodak) | Queda da receita recorrente com filmes e transição para o digital |
+| [Blockbuster](http://127.0.0.1:4173/economia.html#blockbuster) | Concorrência, custos das lojas e dívida |
+| [Nokia](http://127.0.0.1:4173/economia.html#nokia) | Sistemas operacionais, aplicativos e efeito de rede |
 | [Ford](http://127.0.0.1:4173/economia.html#ford) | Fim da fabricação local e manutenção das vendas |
 | [Walmart](http://127.0.0.1:4173/economia.html#walmart) | Venda de controle à Advent e mudança para BIG |
 | [Forever 21](http://127.0.0.1:4173/economia.html#forever) | Fechamento das lojas e pressão sobre margens |
 | [HSBC](http://127.0.0.1:4173/economia.html#hsbc) | Venda do varejo ao Bradesco |
 | [Wendy’s](http://127.0.0.1:4173/economia.html#wendys) | Fim das lojas brasileiras e exercício de ponto de equilíbrio |
 
-As três novas análises incluem perguntas com respostas comentadas. Os exemplos numéricos são didáticos e as fontes aparecem em cada artigo.
+As análises de Kodak, Blockbuster, Nokia, Ford, Walmart e Forever 21 incluem perguntas com respostas comentadas. Os exemplos numéricos são didáticos e as fontes aparecem em cada artigo.
 
 ## Simulador de empréstimos
 
@@ -190,3 +193,5 @@ Logos de [Americanas](https://commons.wikimedia.org/wiki/File:Lojas_Americanas_(
 Logos adicionais de [Starbucks](https://pt.wikipedia.org/wiki/Ficheiro:Starbucks_Corporation_Logo_2011.svg.png) e [Light](https://commons.wikimedia.org/wiki/File:Light_Servi%C3%A7os_Eletricidade.svg). Foto de [restaurante](https://images.unsplash.com/photo-1517248135467-4c7edcad34c4) na abertura da seção Economia. Cada legenda identifica a publicação de origem. Os direitos das imagens pertencem aos respectivos titulares.
 
 Marcas na seção Economia · [Ford](https://commons.wikimedia.org/wiki/File:Ford_logo_flat.svg), [Walmart](https://commons.wikimedia.org/wiki/File:Walmart_logo_(2025).svg) e [Forever 21](https://commons.wikimedia.org/wiki/File:Forever_21_logo.svg).
+
+Logos dos estudos globais · [Kodak](https://commons.wikimedia.org/wiki/File:Eastman_Kodak_Company_logo_%282016%29.svg), [Blockbuster](https://commons.wikimedia.org/wiki/File:Blockbuster_logo.svg) e [Nokia](https://commons.wikimedia.org/wiki/File:Nokia_2023.svg). As fotos desses casos foram otimizadas para WebP. As legendas identificam os autores, os arquivos de origem e as licenças Creative Commons quando aplicáveis. A imagem da impressora pertence à Kodak.

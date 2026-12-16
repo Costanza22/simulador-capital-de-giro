@@ -13,7 +13,7 @@ const files = new Map([
   ['/style.css', ['style.css', 'text/css']],
   ['/favicon.svg', ['favicon.svg', 'image/svg+xml']],
 ]);
-for (const name of ['casas.svg','hab.svg','tok.svg','mob.svg','rag.png','mar.png','city.jpg','retail.jpg','americanas.svg','oi.svg','milhas.avif','hsbc.svg','wendys.png','star.png','light.svg','restaurante.jpg','ford.svg','walmart.svg','forever.svg']) {
+for (const name of ['casas.svg','hab.svg','tok.svg','mob.svg','rag.png','mar.png','city.jpg','retail.jpg','americanas.svg','oi.svg','milhas.avif','hsbc.svg','wendys.png','star.png','light.svg','restaurante.jpg','ford.svg','walmart.svg','forever.svg','kodak.svg','blockbuster.svg','nokia.svg']) {
   const type = name.endsWith('.avif') ? 'avif' : name.endsWith('.svg') ? 'svg+xml' : name.endsWith('.jpg') ? 'jpeg' : 'png';
   files.set('/assets/' + name, ['assets/' + name, 'image/' + type]);
 }
